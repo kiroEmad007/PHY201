@@ -1666,8 +1666,8 @@
       if (m) {
         return { num: parseFloat(m[1]) * Math.pow(10, parseInt(m[2], 10)), unitHint: m[3].trim() };
       }
-      // Handle pure 10^b
-      m = s.match(/^10\^?\(?\s*([+-]?\d+)\s*\)?\s*(.*)$/i);
+      // Handle pure 10^b (caret required so numbers starting with 10 like 10187.25 parse normally!)
+      m = s.match(/^10\^\(?\s*([+-]?\d+)\s*\)?\s*(.*)$/i);
       if (m) {
         return { num: Math.pow(10, parseInt(m[1], 10)), unitHint: m[2].trim() };
       }
